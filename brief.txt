@@ -1,0 +1,201 @@
+Sistem Pengarsipan Dokumen Digital — Project Brief
+Project Overview
+
+APP Name = Digital OPS
+
+Membangun sistem pengarsipan dokumen digital berbasis web yang fokus pada:
+
+penyimpanan dokumen,
+pengelolaan metadata dokumen,
+pencarian dokumen secara cepat berdasarkan nomor dan perihal.
+
+Sistem dirancang sederhana, ringan, cepat, dan mudah digunakan untuk kebutuhan internal perusahaan.
+
+Tujuan Sistem
+
+Sistem harus memungkinkan user untuk:
+
+mengunggah dokumen,
+menyimpan metadata dokumen,
+mencari dokumen dengan cepat,
+melihat preview dokumen,
+mengunduh dokumen,
+mengelola arsip dokumen secara terstruktur.
+
+Target User
+Admin
+Staff arsip/dokumentasi
+Fitur Utama
+1. Upload Dokumen
+
+User dapat mengunggah:
+
+PDF
+DOCX
+XLSX
+gambar scan
+
+Saat upload, user harus mengisi metadata:
+
+nomor dokumen
+perihal
+tanggal dokumen
+kategori dokumen
+deskripsi opsional
+2. Manajemen Metadata
+
+Setiap dokumen memiliki metadata:
+
+Field	Deskripsi
+id	ID unik dokumen
+nomor	nomor surat/dokumen
+perihal	judul/perihal dokumen
+tanggal	tanggal dokumen
+kategori	jenis/kategori dokumen
+file_path	lokasi file
+created_at	waktu upload
+3. Search Dokumen (Core Feature)
+Search berdasarkan:
+nomor dokumen
+perihal
+Search harus mendukung:
+partial search
+realtime filtering
+cepat meskipun data besar
+
+Contoh:
+
+mencari “SPK”
+mencari “kerja sama API”
+4. Filter Dokumen
+
+Filter berdasarkan:
+
+kategori
+tanggal
+uploader
+5. Preview Dokumen
+
+Sistem harus dapat:
+
+preview PDF langsung di browser
+preview gambar
+6. Download Dokumen
+
+User dapat mengunduh file dokumen asli.
+
+7. Authentication
+
+Minimal:
+
+login
+logout
+
+Role:
+
+admin
+viewer
+Non Functional Requirements
+Performance
+search cepat
+upload stabil
+ringan digunakan
+Security
+autentikasi login
+validasi file upload
+pembatasan akses dokumen
+Scalability
+
+Sistem harus mudah dikembangkan untuk:
+
+OCR
+AI search
+semantic search
+approval workflow
+Technical Stack Recommendation
+Backend
+
+Gunakan:
+
+Python
+FastAPI
+Frontend
+
+Gunakan:
+
+React
+Tailwind CSS
+Database
+
+Gunakan:
+
+SQLite
+
+Karena:
+
+ringan
+cepat
+tanpa setup server
+cocok untuk arsip internal
+Database Design
+Table: documents
+Column	Type
+id	INTEGER
+nomor	TEXT
+perihal	TEXT
+kategori	TEXT
+tanggal	DATE
+file_path	TEXT
+metadata	JSON
+created_at	TIMESTAMP
+Search Requirement
+
+Gunakan:
+
+SQLite FTS5
+atau
+PostgreSQL Full Text Search jika scale besar
+
+Search harus:
+
+case insensitive
+support partial match
+optimized dengan index
+File Storage Structure
+storage/
+├── documents/
+│   ├── 2026/
+│   │   ├── file_001.pdf
+│   │   ├── file_002.pdf
+UI/UX Requirements
+Dashboard
+
+Menampilkan:
+
+total dokumen
+dokumen terbaru
+quick search
+Halaman Arsip
+
+Menampilkan:
+
+tabel dokumen
+search bar
+filter
+pagination
+Upload Form
+
+Field:
+
+upload file
+nomor dokumen
+perihal
+kategori
+tanggal
+Design Style
+modern
+clean
+enterprise dashboard
+responsive
+minimalis
+dark/light mode optional
